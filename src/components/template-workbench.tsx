@@ -18,7 +18,11 @@ export function TemplateWorkbench({ template }: { template: PromptTemplate }) {
   const optional = template.fields.filter((field) => !field.required);
   const completion = useMemo(() => template.fields.filter((field) => (values[field.key] || "").trim().length > 0).length, [template.fields, values]);
   const missing = required.filter((field) => !(values[field.key] || "").trim());
-  const update = (key: string, value: string) => setValues((current) => ({ ...current, [key]: value }));
+  const update = (key: string, value: string) => {
+    setValues((current) => ({ ...current, [key]: value }));
+    setResult("");
+    setActiveStep((current) => current === 2 ? 1 : current);
+  };
   const notify = (message: string) => { setToast(message); window.setTimeout(() => setToast(""), 2200); };
   const generate = () => {
     if (missing.length) {
