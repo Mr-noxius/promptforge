@@ -1,5 +1,2 @@
-import { PromptForgeApp } from "@/components/promptforge-app";
-
-export default function Page() {
-  return <PromptForgeApp page="models" />;
-}
+import { redirect } from "next/navigation";
+export default function LegacyModelsPage(){redirect("/engine");}
