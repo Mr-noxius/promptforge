@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { TemplateGallery } from "@/components/template-gallery";
 import { TemplateWorkbench } from "@/components/template-workbench";
 import { EngineOverview } from "@/components/engine-overview";
 import { getPromptTemplate } from "@/lib/templates";
 import {
-  Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, BookOpen, Bookmark,
-  Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Command, Copy,
+  Activity, ArrowRight, ArrowUpRight, Bell, BookOpen, Bookmark,
+  Check, ChevronRight, CircleHelp, Copy,
   FileCode2, FileImage, FileText, Film, FolderKanban, Gauge, Globe2, Layers3,
-  LayoutDashboard, Lightbulb, LockKeyhole, Menu, MessageSquareText, MoreHorizontal,
+  LayoutDashboard, Lightbulb, Menu, MessageSquareText, MoreHorizontal,
   Plus, Search, Settings2, ShieldCheck, Sparkles, WandSparkles, X, Zap
 } from "lucide-react";
 
@@ -40,8 +40,6 @@ const templateData = [
   { id: "writing", name: "Writing & storytelling", category: "Writing", description: "Shape tone, audience, narrative structure and editorial constraints.", icon: MessageSquareText, color: "orange", tag: "Writing" },
   { id: "presentation", name: "Presentation design", category: "Business", description: "Build a compelling deck with a clear storyline and slide-by-slide direction.", icon: FileText, color: "indigo", tag: "Business" }
 ];
-const starterBrief = "I want to create a premium, modern website for a creative business. It should feel distinctive, be easy to navigate, work beautifully on mobile and guide visitors towards contacting the business.";
-
 function readStore<T,>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
   try { const raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback; } catch { return fallback; }
@@ -72,7 +70,6 @@ export function PromptForgeApp({ page, templateSlug }: { page: PageKey; template
   const [prompts, setPrompts] = useState<SavedPrompt[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("All");
   const [noteTitle, setNoteTitle] = useState("");
   const [noteBody, setNoteBody] = useState("");
   const [toast, setToast] = useState("");
@@ -125,7 +122,6 @@ export function PromptForgeApp({ page, templateSlug }: { page: PageKey; template
     saveNotes([{ id: crypto.randomUUID(), title: noteTitle.trim(), body: noteBody.trim(), date: new Date().toISOString() }, ...notes]);
     setNoteTitle(""); setNoteBody(""); notify("Knowledge item saved.");
   };
-  const filteredTemplates = useMemo(() => templateData.filter(t => (filter === "All" || t.category === filter) && (t.name + t.description).toLowerCase().includes(query.toLowerCase())), [filter, query]);
   const filteredPrompts = prompts.filter(p => (p.title + p.content + p.category).toLowerCase().includes(query.toLowerCase()));
   const filteredProjects = projects.filter(p => (p.name + p.brief).toLowerCase().includes(query.toLowerCase()));
 
@@ -156,12 +152,12 @@ export function PromptForgeApp({ page, templateSlug }: { page: PageKey; template
       <div className="mb-8 grid gap-5 xl:grid-cols-[1.65fr_.85fr]">
         <div className="relative overflow-hidden rounded-[26px] bg-[#211d3d] p-7 text-white shadow-[0_18px_50px_rgba(35,27,73,.14)] sm:p-9">
           <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border border-white/10"/><div className="pointer-events-none absolute right-8 top-12 h-48 w-48 rounded-full border border-white/10"/><div className="pointer-events-none absolute bottom-[-90px] right-28 h-52 w-52 rounded-full bg-violet-500/15 blur-3xl"/>
-          <div className="relative max-w-xl"><div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-violet-100"><Zap size={13}/> YOUR SPECIALIST PROMPT WORKFLOW</div><h2 className="text-3xl font-semibold leading-[1.12] tracking-[-.045em] sm:text-[42px]">From a rough idea<br/>to a <span className="text-violet-300">brilliant prompt.</span></h2><p className="mt-4 max-w-md text-sm leading-6 text-white/60">Less guesswork. More direction. Build precise, structured prompts with a workflow designed around the task.</p><div className="mt-7 flex flex-wrap gap-3"><a href="/prompt-lab" className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-[#292344] transition hover:-translate-y-0.5 hover:bg-violet-100"><WandSparkles size={16}/> Open Prompt Lab <ArrowRight size={15}/></a><a href="/templates" className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10">Explore templates</a></div></div>
+          <div className="relative max-w-xl"><div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-violet-100"><Zap size={13}/> YOUR SPECIALIST PROMPT WORKFLOW</div><h2 className="text-3xl font-semibold leading-[1.12] tracking-[-.045em] sm:text-[42px]">From a rough idea<br/>to a <span className="text-violet-300">brilliant prompt.</span></h2><p className="mt-4 max-w-md text-sm leading-6 text-white/60">Less guesswork. More direction. Build precise, structured prompts with a workflow designed around the task.</p><div className="mt-7 flex flex-wrap gap-3"><a href="/prompt-lab" className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-[#292344] transition hover:-translate-y-0.5 hover:bg-violet-100"><WandSparkles size={16}/> Open Prompt Lab <ArrowRight size={15}/></a><Link href="/templates" className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10">Explore templates</Link></div></div>
         </div>
         <Card className="flex flex-col justify-between p-6 sm:p-7"><div><div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700"><ShieldCheck size={21}/></div><div className="text-lg font-bold tracking-tight text-slate-900">A better prompt has a system.</div><p className="mt-2 text-sm leading-6 text-slate-500">PromptForge helps you define the role, outcome, context, constraints and quality criteria before you hit generate.</p></div><div className="mt-7 space-y-3">{["Intent & objective","Context & constraints","Output & quality bar"].map((x,i)=><div key={x} className="flex items-center gap-3 text-sm text-slate-600"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-slate-500">0{i+1}</span>{x}<Check size={15} className="ml-auto text-emerald-600"/></div>)}</div></Card>
       </div>
       <div className="mb-8 grid grid-cols-2 gap-3 xl:grid-cols-4">{[{label:"Projects",value:projects.length,icon:FolderKanban,sub:"In your workspace"},{label:"Saved prompts",value:prompts.length,icon:Bookmark,sub:"Ready to reuse"},{label:"Knowledge items",value:notes.length,icon:BookOpen,sub:"Your references"},{label:"Prompt templates",value:templateData.length,icon:Layers3,sub:"Available starters"}].map((s)=><Card key={s.label} className="p-4 sm:p-5"><div className="flex items-center justify-between"><span className="text-xs font-medium text-slate-500">{s.label}</span><s.icon size={17} className="text-violet-500"/></div><div className="mt-3 text-3xl font-semibold tracking-[-.05em] text-slate-900">{s.value}</div><div className="mt-1 text-[11px] text-slate-400">{s.sub}</div></Card>)}</div>
-      <div className="mb-4 flex items-end justify-between"><div><div className="text-lg font-bold tracking-tight text-slate-900">Start creating</div><p className="mt-1 text-xs text-slate-500">Choose a workflow and make something useful.</p></div><a href="/templates" className="text-xs font-semibold text-violet-700">View all templates <ArrowRight size={13} className="ml-1 inline"/></a></div>
+      <div className="mb-4 flex items-end justify-between"><div><div className="text-lg font-bold tracking-tight text-slate-900">Start creating</div><p className="mt-1 text-xs text-slate-500">Choose a workflow and make something useful.</p></div><Link href="/templates" className="text-xs font-semibold text-violet-700">View all templates <ArrowRight size={13} className="ml-1 inline"/></Link></div>
       <div className="mb-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">{templateData.slice(0,4).map(t=><a key={t.id} href={`/templates/${t.id}`} className="group rounded-2xl border border-slate-200/80 bg-white p-5 transition hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_12px_30px_rgba(40,30,80,.07)]"><div className="mb-5 flex items-center justify-between"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><t.icon size={19}/></span><ArrowUpRight size={16} className="text-slate-300 transition group-hover:text-violet-600"/></div><div className="text-sm font-bold text-slate-900">{t.name}</div><p className="mt-2 text-xs leading-5 text-slate-500">{t.description}</p></a>)}</div>
       <div className="grid gap-5 xl:grid-cols-[1.3fr_.7fr]"><Card className="p-5 sm:p-6"><div className="mb-4 flex items-center justify-between"><div><div className="font-bold text-slate-900">Recent projects</div><div className="mt-1 text-xs text-slate-400">Pick up where you left off.</div></div><a href="/projects" className="text-xs font-semibold text-violet-700">View projects</a></div>{projects.length ? projects.slice(0,4).map(p=><div key={p.id} className="flex items-center gap-3 border-t border-slate-100 py-3"><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-700"><FolderKanban size={16}/></div><div className="min-w-0 flex-1"><div className="truncate text-sm font-semibold text-slate-800">{p.name}</div><div className="text-xs text-slate-400">{new Date(p.date).toLocaleDateString()}</div></div><ChevronRight size={16} className="text-slate-300"/></div>):<div className="rounded-xl bg-slate-50 p-5 text-center text-sm text-slate-500">Your first project is one click away.</div>}</Card><Card className="p-5 sm:p-6"><div className="font-bold text-slate-900">Quick actions</div><div className="mt-4 space-y-2">{[{label:"Create a new project",href:"/projects",icon:Plus},{label:"Build a prompt",href:"/prompt-lab",icon:WandSparkles},{label:"PromptForge Engine",href:"/engine",icon:Gauge},{label:"Add knowledge",href:"/knowledge",icon:BookOpen}].map(a=><a key={a.label} href={a.href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-violet-50 hover:text-violet-700"><a.icon size={16}/>{a.label}<ArrowRight size={14} className="ml-auto opacity-50"/></a>)}</div></Card></div>
     </>;
