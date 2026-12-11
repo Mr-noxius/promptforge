@@ -1,5 +1,2 @@
 import { PromptForgeApp } from "@/components/promptforge-app";
-
-export default function Page() {
-  return <PromptForgeApp page="templates" />;
-}
+export default function TemplatesPage(){return <PromptForgeApp page="templates"/>;}
