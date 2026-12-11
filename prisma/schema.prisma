@@ -26,6 +26,14 @@ enum KnowledgeSourceStatus {
   FAILED
 }
 
+enum ModelReleaseStatus {
+  PLANNED
+  TRAINING
+  EVALUATING
+  READY
+  DEPRECATED
+}
+
 model User {
   id        String    @id @default(cuid())
   email     String    @unique
@@ -70,7 +78,6 @@ model Template {
   schema          Json
   promptBlueprint Json
   qualityCriteria Json
-  supportedModels String[]
   isPublished     Boolean  @default(false)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -82,7 +89,7 @@ model Prompt {
   projectId   String
   templateId  String?
   title       String
-  targetModel String?
+  engineVersion String?
   status      PromptStatus @default(DRAFT)
   structured  Json
   createdAt   DateTime     @default(now())
@@ -120,16 +127,48 @@ model PromptEvaluation {
   @@index([promptId, createdAt])
 }
 
-model AIModel {
-  id           String   @id @default(cuid())
-  provider     String
-  modelKey     String   @unique
-  displayName  String
-  capabilities String[]
-  contextSize  Int?
-  isEnabled    Boolean  @default(true)
-  metadata     Json?
-  updatedAt    DateTime @updatedAt
+model PromptForgeModel {
+  id             String            @id @default(cuid())
+  name           String            @default("PromptForge One")
+  version        String            @unique
+  baseCheckpoint String
+  status         ModelReleaseStatus @default(PLANNED)
+  isActive       Boolean           @default(false)
+  capabilities   String[]
+  contextSize    Int?
+  metadata       Json?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+}
+
+model EngineTrainingExample {
+  id                 String   @id @default(cuid())
+  templateSlug       String
+  locale             String
+  input              Json
+  targetPrompt       String
+  rubric             Json
+  provenance         Json
+  trainingAllowed    Boolean  @default(false)
+  personalDataRemoved Boolean @default(false)
+  reviewStatus       String   @default("PENDING")
+  createdAt          DateTime @default(now())
+
+  @@index([templateSlug, reviewStatus])
+  @@index([trainingAllowed, createdAt])
+}
+
+model EngineEvaluation {
+  id              String   @id @default(cuid())
+  modelVersion    String
+  benchmarkVersion String
+  templateSlug    String
+  locale          String
+  metrics         Json
+  passed          Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  @@index([modelVersion, templateSlug])
 }
 
 model KnowledgeSource {
