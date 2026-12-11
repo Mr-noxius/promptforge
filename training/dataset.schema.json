@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://promptforge.app/schemas/training-example.schema.json",
+  "title": "PromptForge One training example",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "template_slug", "locale", "input", "target_prompt", "rubric", "provenance", "consent"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "template_slug": { "type": "string", "enum": ["website", "image", "video", "software", "brand", "research", "writing", "presentation"] },
+    "locale": { "type": "string", "minLength": 2 },
+    "input": {
+      "type": "object",
+      "required": ["brief", "answers"],
+      "properties": {
+        "brief": { "type": "string", "minLength": 12 },
+        "answers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "context": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "target_prompt": { "type": "string", "minLength": 100 },
+    "rubric": {
+      "type": "object",
+      "required": ["intent_preservation", "specificity", "completeness", "consistency", "actionability", "constraint_coverage"],
+      "properties": {
+        "intent_preservation": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "specificity": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "completeness": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "consistency": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "actionability": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "constraint_coverage": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "review_notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_type", "reviewer_status"],
+      "properties": {
+        "source_type": { "type": "string", "enum": ["expert_authored", "expert_revised", "synthetic_seed"] },
+        "reviewer_status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewer_id": { "type": "string" },
+        "dataset_version": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "consent": {
+      "type": "object",
+      "required": ["training_allowed", "personal_data_removed"],
+      "properties": {
+        "training_allowed": { "type": "boolean", "const": true },
+        "personal_data_removed": { "type": "boolean", "const": true },
+        "consent_record": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
