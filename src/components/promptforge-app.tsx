@@ -47,6 +47,17 @@ function readStore<T,>(key: string, fallback: T): T {
 function writeStore(key: string, value: unknown) {
   try { window.localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage may be unavailable */ }
 }
+type ButtonProps = { children: React.ReactNode; onClick: () => void; secondary?: boolean };
+function Button({ children, onClick, secondary = false }: ButtonProps) {
+  return <button type="button" onClick={onClick} className={secondary ? "inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-violet-200 hover:bg-violet-50" : "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(109,82,220,.2)] transition hover:-translate-y-0.5 hover:bg-violet-700"}>{children}</button>;
+}
+function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <section className={`rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_12px_rgba(20,25,50,.025)] ${className}`}>{children}</section>;
+}
+function FieldLabel({ children }: { children: React.ReactNode }) {
+  return <label className="mb-2 block text-xs font-semibold uppercase tracking-[.12em] text-slate-500">{children}</label>;
+}
+
 function makePrompt(brief: string, category: string) {
   const focus: Record<string, string> = {
     website: "Act as a senior product designer, UX strategist and full-stack architect. Define the user problem, audience, information architecture, page-by-page content, visual system, responsive behavior, accessibility, technical architecture and acceptance criteria.",
@@ -125,11 +136,6 @@ export function PromptForgeApp({ page, templateSlug }: { page: PageKey; template
   const filteredPrompts = prompts.filter(p => (p.title + p.content + p.category).toLowerCase().includes(query.toLowerCase()));
   const filteredProjects = projects.filter(p => (p.name + p.brief).toLowerCase().includes(query.toLowerCase()));
 
-  const Button = ({ children, onClick, secondary = false }: { children: React.ReactNode; onClick: () => void; secondary?: boolean }) => (
-    <button onClick={onClick} className={secondary ? "inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-violet-200 hover:bg-violet-50" : "inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(109,82,220,.2)] transition hover:-translate-y-0.5 hover:bg-violet-700"}>{children}</button>
-  );
-  const Card = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => <section className={`rounded-2xl border border-slate-200/80 bg-white shadow-[0_2px_12px_rgba(20,25,50,.025)] ${className}`}>{children}</section>;
-  const FieldLabel = ({ children }: { children: React.ReactNode }) => <label className="mb-2 block text-xs font-semibold uppercase tracking-[.12em] text-slate-500">{children}</label>;
   const promptStudio = (compact = false) => <Card className="overflow-hidden">
     <div className="border-b border-slate-100 bg-gradient-to-r from-[#211d3d] via-[#302653] to-[#40316b] p-6 text-white sm:p-8">
       <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-violet-100"><Sparkles size={13}/> PROMPT STUDIO</div>
