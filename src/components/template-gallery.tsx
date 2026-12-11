@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Search, Sparkles, Globe2, Image, Film, Code2, PenTool, SearchCheck, PenLine, Presentation, Layers3 } from "lucide-react";
+import { ArrowUpRight, Search, Sparkles, Globe2, Image, Film, Code2, PenTool, SearchCheck, PenLine, Presentation } from "lucide-react";
 import { PROMPT_TEMPLATES } from "@/lib/templates";
 
 const icons = [Globe2, Image, Film, Code2, PenTool, SearchCheck, PenLine, Presentation];
