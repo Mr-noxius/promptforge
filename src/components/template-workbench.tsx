@@ -50,7 +50,7 @@ export function TemplateWorkbench({ template }: { template: PromptTemplate }) {
     anchor.href = url;
     anchor.download = `promptforge-${template.slug}-prompt.md`;
     anchor.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const fields = activeStep === 0 ? required : optional;
   return <div className="space-y-6">
@@ -69,7 +69,7 @@ export function TemplateWorkbench({ template }: { template: PromptTemplate }) {
         <div className="border-b border-slate-100 px-5 py-4 sm:px-7">
           <div className="flex items-center justify-between gap-4">
             <div className="flex gap-2">
-              {[{n:"01",label:"Required brief"},{n:"02",label:"Extra context"},{n:"03",label:"Your prompt"}].map((step,index)=><button key={step.n} onClick={()=>setActiveStep(index)} className={`flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition ${activeStep===index?"bg-violet-600 text-white":"bg-slate-50 text-slate-500 hover:bg-violet-50"}`}><span>{step.n}</span><span className="hidden sm:inline">{step.label}</span></button>)}
+              {[{n:"01",label:"Required brief"},{n:"02",label:"Extra context"},{n:"03",label:"Your prompt"}].map((step,index)=>{const blocked=(index===1&&missing.length>0)||(index===2&&!result);return <button key={step.n} type="button" disabled={blocked} aria-current={activeStep===index?"step":undefined} onClick={()=>setActiveStep(index)} className={`flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${activeStep===index?"bg-violet-600 text-white":"bg-slate-50 text-slate-500 hover:bg-violet-50"}`}><span>{step.n}</span><span className="hidden sm:inline">{step.label}</span></button>})}
             </div>
             <span className="shrink-0 text-[11px] font-semibold text-slate-400">{completion}/{template.fields.length} filled</span>
           </div>
