@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAvailableProviders } from "@/lib/ai/providers";
+import { PROMPT_TEMPLATES } from "@/lib/templates";
 
 export const runtime = "nodejs";
 
@@ -7,8 +7,14 @@ export async function GET() {
   return NextResponse.json({
     status: "ok",
     app: "PromptForge",
-    providers: getAvailableProviders().map(({ id, label, configured }) => ({
-      id, label, configured
-    }))
+    engine: {
+      name: "PromptForge specialist compiler",
+      mode: "deterministic-prototype",
+      trainedModelAvailable: false
+    },
+    templates: {
+      count: PROMPT_TEMPLATES.length,
+      slugs: PROMPT_TEMPLATES.map((template) => template.slug)
+    }
   });
 }
