@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum PromptStatus {
+  DRAFT
+  READY
+  ARCHIVED
+}
+
+enum KnowledgeSourceStatus {
+  PENDING
+  PROCESSING
+  READY
+  FAILED
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  projects  Project[]
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  status      ProjectStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prompts     Prompt[]
+  inputs      ProjectInput[]
+
+  @@index([userId, updatedAt])
+}
+
+model ProjectInput {
+  id        String   @id @default(cuid())
+  projectId String
+  key       String
+  value     Json
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, key])
+}
+
+model Template {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  description     String
+  category        String
+  schema          Json
+  promptBlueprint Json
+  qualityCriteria Json
+  supportedModels String[]
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  prompts         Prompt[]
+}
+
+model Prompt {
+  id          String       @id @default(cuid())
+  projectId   String
+  templateId  String?
+  title       String
+  targetModel String?
+  status      PromptStatus @default(DRAFT)
+  structured  Json
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  template    Template?    @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  versions    PromptVersion[]
+  evaluations PromptEvaluation[]
+
+  @@index([projectId, updatedAt])
+}
+
+model PromptVersion {
+  id            String   @id @default(cuid())
+  promptId      String
+  version       Int
+  systemPrompt  String?
+  mainPrompt    String
+  changeSummary String?
+  createdAt     DateTime @default(now())
+  prompt        Prompt   @relation(fields: [promptId], references: [id], onDelete: Cascade)
+
+  @@unique([promptId, version])
+}
+
+model PromptEvaluation {
+  id        String   @id @default(cuid())
+  promptId  String
+  score     Float?
+  rubric    Json
+  feedback  String?
+  createdAt DateTime @default(now())
+  prompt    Prompt   @relation(fields: [promptId], references: [id], onDelete: Cascade)
+
+  @@index([promptId, createdAt])
+}
+
+model AIModel {
+  id           String   @id @default(cuid())
+  provider     String
+  modelKey     String   @unique
+  displayName  String
+  capabilities String[]
+  contextSize  Int?
+  isEnabled    Boolean  @default(true)
+  metadata     Json?
+  updatedAt    DateTime @updatedAt
+}
+
+model KnowledgeSource {
+  id         String               @id @default(cuid())
+  title      String
+  sourceUrl  String?
+  sourceType String
+  status     KnowledgeSourceStatus @default(PENDING)
+  provenance Json
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+  chunks     KnowledgeChunk[]
+}
+
+model KnowledgeChunk {
+  id         String          @id @default(cuid())
+  sourceId   String
+  content    String
+  chunkIndex Int
+  metadata   Json?
+  source     KnowledgeSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceId, chunkIndex])
+}
