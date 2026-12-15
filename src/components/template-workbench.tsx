@@ -64,7 +64,7 @@ export function TemplateWorkbench({ template }: { template: PromptTemplate }) {
     </div>
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(300px,.7fr)]">
       <section className="overflow-hidden rounded-[26px] border border-slate-200 bg-white shadow-sm">
-        <div className="bg-gradient-to-br from-[#211d3d] via-[#302653] to-[#51408b] p-7 text-white sm:p-9">
+        <div className="bg-gradient-to-br from-[#242720] via-[#343a30] to-[#485342] p-7 text-white sm:p-9">
           <div className="text-[10px] font-bold uppercase tracking-[.2em] text-violet-200">{template.category} · Guided workflow</div>
           <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-[-.05em] sm:text-[38px]">{template.name}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-white/65">{template.description}</p>
@@ -93,7 +93,7 @@ export function TemplateWorkbench({ template }: { template: PromptTemplate }) {
             </div>
           </> : <div>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-lg font-bold text-slate-900">Your {template.name.toLowerCase()} prompt</h3><p className="mt-1 text-sm text-slate-500">Generated with the PromptForge specialist engine.</p></div><button onClick={()=>setActiveStep(1)} className="text-xs font-bold text-violet-700">Edit brief</button></div>
-            <pre className="max-h-[720px] overflow-auto whitespace-pre-wrap rounded-2xl border border-slate-200 bg-[#fbfbfe] p-5 font-mono text-xs leading-6 text-slate-700">{result}</pre>
+            <pre className="max-h-[720px] overflow-auto whitespace-pre-wrap rounded-2xl border border-slate-200 bg-[#f7f7f4] p-5 font-mono text-xs leading-6 text-slate-700">{result}</pre>
             <div className="mt-4 flex flex-wrap gap-2"><button onClick={copy} className="inline-flex h-10 items-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-bold text-white hover:bg-violet-700"><Copy size={14}/> Copy prompt</button><button onClick={save} className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Check size={14}/> Save prompt</button><button onClick={download} className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50"><Download size={14}/> Export .md</button></div>
           </div>}
         </div>
@@ -101,7 +101,7 @@ export function TemplateWorkbench({ template }: { template: PromptTemplate }) {
       <aside className="space-y-4">
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-center gap-2 text-sm font-bold text-slate-900"><FileText size={16} className="text-violet-600"/> What this template creates</div><p className="mt-2 text-sm leading-6 text-slate-500">{template.outcome}</p><div className="mt-4 space-y-3">{template.deliverables.map((item,index)=><div key={item} className="flex items-start gap-2.5 text-xs leading-5 text-slate-600"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-violet-50 text-[10px] font-bold text-violet-700">{index+1}</span>{item}</div>)}</div></section>
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-center gap-2 text-sm font-bold text-slate-900"><Check size={16} className="text-emerald-600"/> Quality checks</div><div className="mt-3 space-y-2.5">{template.quality.map(item=><div key={item} className="flex items-start gap-2 text-xs leading-5 text-slate-500"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"/>{item}</div>)}</div></section>
-        <section className="rounded-2xl bg-[#211d3d] p-5 text-white"><div className="text-sm font-bold">One engine. Specialist workflows.</div><p className="mt-2 text-xs leading-5 text-white/60">This template is purpose-built for its task. PromptForge structures the brief differently for each discipline instead of sending every idea through the same generic form.</p><Link href="/engine" className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-violet-200">Meet PromptForge Engine <ChevronRight size={13}/></Link></section>
+        <section className="rounded-2xl bg-[#242720] p-5 text-white"><div className="text-sm font-bold">One engine. Specialist workflows.</div><p className="mt-2 text-xs leading-5 text-white/60">This template is purpose-built for its task. PromptForge structures the brief differently for each discipline instead of sending every idea through the same generic form.</p><Link href="/engine" className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-violet-200">Meet PromptForge Engine <ChevronRight size={13}/></Link></section>
       </aside>
     </div>
     {toast&&<div role="status" className="fixed bottom-5 right-5 z-50 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl">{toast}</div>}
