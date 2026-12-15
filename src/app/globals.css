@@ -4,9 +4,13 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f8fc;
-  --foreground: #111827;
-  --accent: #6d52dc;
+  --background: #f7f7f4;
+  --foreground: #242720;
+  --accent: #68785b;
+  --accent-soft: #edf1e8;
+  --line: #e8e9e2;
+  --muted: #85877f;
+  --panel: #ffffff;
 }
 * { box-sizing: border-box; }
 html, body { min-height: 100%; scroll-behavior: smooth; }
@@ -20,8 +24,18 @@ body {
 }
 button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: #e8e2ff; color: #30215f; }
-:focus-visible { outline: 3px solid rgba(109,82,220,.35); outline-offset: 2px; }
+::selection { background: #e4eadc; color: #303b2b; }
+:focus-visible { outline: 3px solid rgba(104,120,91,.32); outline-offset: 2px; }
+input, textarea, select { accent-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Forge Hub visual language — warm mineral neutrals, quiet sage accents and crisp surfaces. */
+[class~="bg-violet-50"], [class~="bg-violet-50/40"], [class~="bg-violet-100"], [class~="bg-emerald-50"] { background-color: #edf1e8 !important; }
+[class~="text-violet-700"], [class~="text-violet-800"], [class~="text-violet-600"], [class~="text-violet-500"], [class~="text-emerald-700"], [class~="text-emerald-600"] { color: #58694d !important; }
+[class~="bg-violet-600"], [class~="bg-emerald-600"] { background-color: #56664a !important; }
+[class~="hover:bg-violet-700"]:hover, [class~="hover:bg-emerald-700"]:hover { background-color: #414d39 !important; }
+[class~="border-violet-100"], [class~="border-violet-200"], [class~="hover:border-violet-200"]:hover { border-color: #dce4d4 !important; }
+[class~="focus:border-violet-400"]:focus, [class~="focus:border-violet-300"]:focus { border-color: #8b9b7d !important; }
+[class~="focus:ring-violet-100"]:focus { --tw-ring-color: #edf1e8 !important; }
